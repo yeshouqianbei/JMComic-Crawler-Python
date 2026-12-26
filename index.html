@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>JM 漫画下载台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#203b35;font:15px/1.6 "Microsoft Yahei",sans-serif}main{width:min(1080px,92%);margin:auto}nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:84px;font-size:19px}nav b{display:flex;align-items:center;gap:11px}i{font:bold italic 17px Georgia;color:white;background:#145949;padding:9px;border-radius:12px}button,input,select,textarea{font:inherit;color:inherit;border-radius:10px;border:1px solid #d9e1db;background:white;padding:10px 13px}button,select,summary{cursor:pointer}button{font-weight:600;font-size:14px}button:hover{border-color:#146855;background:#edf5ef}button:disabled{opacity:.55;cursor:wait}header{position:relative;overflow:hidden;background:#dcece0;border-radius:21px;padding:36px 4%;isolation:isolate}svg{position:absolute;height:100%;right:0;bottom:0;z-index:-1}h1{font-size:36px;margin:5px 0;letter-spacing:2px}small,p,footer{color:#647870;font-size:13px}header small{font:bold 12px monospace;letter-spacing:2px;color:#276550}header p{margin:0;color:#405f55}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;margin:22px 0;align-items:start}article,dialog{background:#fff;border:1px solid #e0e6dd;border-radius:18px;padding:26px;box-shadow:0 4px 16px #223a3005;color:inherit}h2{font-size:19px;margin:0}label{display:block;font-size:14px;font-weight:600;margin:18px 0 7px}input,select,textarea{display:block;width:100%;font-size:14px;font-weight:400}textarea{resize:vertical;min-height:94px}textarea:focus,input:focus,select:focus{outline:2px solid #73b19f}.tabs{display:flex;background:#eff2ee;border-radius:10px;padding:4px;margin-top:19px}.tabs button{flex:1;background:transparent;border:none;color:#6a7872;padding:7px}.tabs [aria-pressed=true]{background:white;color:#14614d;box-shadow:0 1px 5px #203b351a}.primary{background:#125e4d;color:white;border:none;width:100%;margin-top:18px;padding:13px;font-size:15px}.primary:hover{background:#094838}summary{font-size:14px;margin-top:20px;border-top:1px solid #e7ebe7;padding-top:16px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.empty{text-align:center;padding:54px 0 40px}.empty span{display:block;width:56px;background:#edf5ef;margin:0 auto 14px;border-radius:18px;font:28px/56px sans-serif;color:#25745f}.empty p{margin:5px 0}a{color:#136753;text-decoration:none}a:hover{text-decoration:underline}footer{padding:0 0 28px;flex-wrap:wrap}dialog{width:min(420px,93%)}dialog::backdrop{background:#142f2966}#msg,#error{color:#ae412b;margin:10px 0 0;overflow-wrap:anywhere}.task{border-top:1px solid #e7ebe7;margin-top:16px;padding-top:14px;font-size:14px}.task small{display:block;margin-top:5px}.task span{background:#edf5ef;border-radius:8px;padding:3px 9px;font-size:12px}.task a{font-weight:bold}#count{font-weight:400;float:right}#refresh{padding:6px 12px}#msg:empty,#error:empty{display:none}
+@media(max-width:900px){svg{right:-110px}}@media(max-width:760px){.grid{grid-template-columns:1fr;gap:16px;margin:16px 0}article{padding:20px}header{padding:22px 20px 85px}svg{height:110px;right:-12px}h1{font-size:28px}nav{height:70px;font-size:16px}nav button{padding:7px 9px}footer{font-size:11px}}
+</style>
+<main>
+<nav><b><i>JM</i> 漫画下载台</b><button id="connect">连接 GitHub</button></nav>
+<header>
+<svg viewBox="0 0 550 190" aria-hidden="true">
+<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><path d="M0 0V5" stroke="#eff8e8" stroke-width="1.5"/></pattern>
+<g id="pine"><path d="M0 0l-7 17 4 -1 -9 15 6 -2 -10 16 14 -3v10h4V42l14 3 -10 -16 6 2 -9 -15 4 1Z"/></g></defs>
+<circle cx="384" cy="81" r="56" fill="#ee8259"/>
+<path stroke="#f9f9e9" stroke-width="4" stroke-linecap="round" d="M244 51h105m-70 -8h42m84 37h117m-83 8h41M89 107h97"/>
+<path fill="#a3c8b6" d="M0 190l135 -68 29 7 75 -35 129 42 110 -68 21 10 51 -30V190"/>
+<path fill="#488579" d="M45 190L207 102 269 53 298 55 348 96 495 190"/>
+<path fill="url(#hatch)" d="M45 190L207 102 269 53 297 55 237 159 179 190"/>
+<path fill="#fffced" d="M196 108l73 -55 29 2 64 50 -47 -21 12 18 -38 -29 -17 31 3 -24 -53 40 24 -34Z"/>
+<path fill="#29685d" d="M95 190l84 -27 61 -13 58 -25 48 6 75 -25 23 2 106 -36V190"/>
+<path fill="#e7efdd" d="M55 190l146 -23 189 -10 -89 13 99 20"/>
+<path fill="#85b6a4" d="M101 190l162 -17 -42 9 90 8"/>
+<g fill="#154c43"><path d="M0 190l89 -31 45 11 59 20M281 190l99 -25 64 -8 106 -45V190"/>
+<use href="#pine" transform="translate(523 43) scale(2)"/><use href="#pine" transform="translate(484 83) scale(1.4)"/><use href="#pine" transform="translate(453 114)"/><use href="#pine" transform="translate(424 126) scale(.8)"/><use href="#pine" transform="translate(100 120)"/><use href="#pine" transform="translate(78 139) scale(.7)"/></g>
+<path fill="none" stroke="#25534b" stroke-width="2" d="M148 64q10 0 13 6 3 -7 12 -8m4 -14q7 0 10 5 3 -6 10 -6"/>
+</svg>
+<small>GITHUB ACTIONS</small><h1>漫画下载</h1><p>提交编号，云端打包，随时取回。</p></header>
+<div class="grid"><article><h2>新建任务</h2>
+<div class="tabs"><button id="album" aria-pressed="true">整本下载</button><button id="chapter" aria-pressed="false">章节下载</button></div>
+<label for="ids"><small id="count">0 个编号</small><span id="kind">本子 ID</span></label>
+<textarea id="ids" placeholder="例如 JM123456、234567" spellcheck="false"></textarea>
+<small>多个编号用空格、逗号、短横线或换行分隔，自动去重。</small>
+<label for="pdf">输出方式</label><select id="pdf"><option value="否">图片打包</option><option value="是 | 本子维度合并pdf">每本合并为一个 PDF</option><option value="是 | 章节维度合并pdf">每章合并为一个 PDF</option></select>
+<details><summary>高级设置</summary><div class="pair"><div><label for="suffix">图片格式</label><select id="suffix"><option value="">原始格式</option><option value="jpg">JPG</option><option value="png">PNG</option></select></div><div><label for="quality">图片质量（1–100）</label><input id="quality" type="number" value="100" min="1" max="100" required></div></div>
+<label for="client">客户端</label><select id="client"><option value="">默认</option><option value="api">移动端 API</option><option value="html">网页端 HTML</option></select></details>
+<p id="msg" role="status"></p><button class="primary" id="submit">提交下载任务 →</button>
+<small>编号和文件可能出现在公开的 Actions 记录中。</small></article>
+<article><div class="row"><h2>最近任务</h2><button id="refresh">↻ 刷新</button></div>
+<div id="runs" aria-live="polite"></div><p id="error" role="alert"></p></article></div>
+<footer><a target="_blank" rel="noreferrer" href="https://github.com/yeshouqianbei/JMComic-Crawler-Python">yeshouqianbei / JMComic-Crawler-Python ↗</a><a target="_blank" rel="noreferrer" href="https://github.com/yeshouqianbei/JMComic-Crawler-Python/actions/workflows/download_dispatch.yml">查看工作流 ↗</a></footer>
+</main>
+<dialog id="auth"><div class="row"><h2>连接 GitHub</h2><button id="close" aria-label="关闭">×</button></div>
+<p>在 GitHub <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">创建细粒度令牌 ↗</a>，只选择此仓库，授予 Actions 读写权限。</p>
+<label for="token">个人访问令牌</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_…"><p>令牌仅在当前页内存中使用，直接发送给 GitHub API。刷新后需要重新连接。</p><p id="warning" role="alert"></p><button class="primary" id="verify">验证并连接</button></dialog>
+<script>
+const $=id=>document.getElementById(id), repo='yeshouqianbei/JMComic-Crawler-Python', wf='/actions/workflows/download_dispatch.yml'
+let key='',branch='',photo=false,epoch=0,busy=false
+function parse(){
+ const parts=$('ids').value.trim().split(/[\s,，、-]+/).filter(Boolean)
+ if(parts.some(x=>! /^(JM)?[1-9]\d*$/i.test(x)))throw Error('请检查编号，只能填写正整数，可带 JM 前缀。')
+ return [...new Set(parts.map(x=>x.replace(/^JM/i,'')))]
+}
+$('ids').oninput=()=>{try{$('count').textContent=parse().length+' 个编号'}catch{$('count').textContent='编号格式有误'}}
+function mode(v){
+ photo=v
+ $('kind').textContent=v?'章节 ID':'本子 ID'
+ $('chapter').setAttribute('aria-pressed',v)
+ $('album').setAttribute('aria-pressed',!v)
+}
+$('album').onclick=()=>mode(false)
+$('chapter').onclick=()=>mode(true)
+$('suffix').onchange=()=>{const png=$('suffix').value==='png';$('quality').disabled=png;if(png)$('quality').value=100}
+async function api(path,body,token=key){
+ const r=await fetch('https://api.github.com/repos/'+repo+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2026-03-10',...(body?{'Content-Type':'application/json'}:{})},body:JSON.stringify(body),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20000)})
+ if(!r.ok)throw Error(({401:'令牌无效或已过期',403:'请检查 Actions 权限或 API 限额',404:'请检查仓库授权与工作流文件',422:'请检查分支与输入参数'})[r.status]||'GitHub 请求失败，状态码 '+r.status)
+ return r.status===204?{}:r.json()
+}
+function empty(title,desc){
+ $('runs').innerHTML='<div class="empty"><span>↓</span><b></b><p></p></div>'
+ $('runs').querySelector('b').textContent=title
+ $('runs').querySelector('p').textContent=desc
+}
+function reset(){
+ epoch++;key='';branch='';busy=false
+ $('connect').textContent='连接 GitHub'
+ $('msg').textContent=$('error').textContent=''
+ empty('尚未连接','连接 GitHub 后查看任务进度和下载结果')
+}
+reset()
+function login(){$('warning').textContent='';$('auth').showModal()}
+$('connect').onclick=()=>key?reset():login()
+$('close').onclick=()=>$('auth').close()
+$('auth').onclose=()=>{$('token').value='';if(!key)epoch++}
+$('verify').onclick=async()=>{
+ const token=$('token').value.trim(),e=epoch
+ if(!token)return $('warning').textContent='请填写令牌'
+ $('verify').disabled=true
+ try{
+ const [info,flow]=await Promise.all([api('',undefined,token),api(wf,undefined,token)])
+ if(e!==epoch)return
+ if(flow.state!=='active')throw Error('请先在 GitHub 启用此工作流')
+ key=token;branch=info.default_branch
+
+ $('auth').close();$('connect').textContent='已连接 · 断开'
+ refresh()
+ }catch(err){$('warning').textContent=err.message}finally{$('verify').disabled=false}
+}
+async function refresh(){
+ if(!key)return login()
+ if(busy)return
+ busy=true
+ const e=epoch
+ try{
+ const {workflow_runs:list}=await api(wf+'/runs?per_page=8')
+ if(e!==epoch)return
+ $('error').textContent='';$('runs').replaceChildren()
+ if(!list.length)empty('暂无任务','提交后将在这里显示进度')
+ for(const r of list){
+ const row=document.createElement('div')
+ row.className='task'
+ row.innerHTML='<div class="row"><a target="_blank" rel="noreferrer"></a><span></span></div><small></small>'
+ const link=row.querySelector('a')
+ link.href='https://github.com/'+repo+'/actions/runs/'+r.id
+ link.textContent='#'+r.run_number+(r.conclusion==='success'?' 查看下载文件 ↗':' 查看日志 ↗')
+ const status=r.conclusion||r.status
+ row.querySelector('span').textContent=({queued:'排队中',in_progress:'运行中',success:'已完成',failure:'失败',cancelled:'已取消',waiting:'等待中'})[status]||status
+ row.querySelector('small').textContent=new Date(r.created_at).toLocaleString('zh-CN')+' · '+r.head_branch
+ $('runs').append(row)
+ }
+ }catch(err){if(e===epoch)$('error').textContent=err.message}finally{if(e===epoch)busy=false}
+}
+$('refresh').onclick=refresh
+setInterval(()=>{if(key&&!document.hidden)refresh()},20000)
+function payload(){
+ const ids=parse().join('-')
+ if(!ids)throw Error('请先输入编号')
+ if(!$('quality').checkValidity())throw Error('请在高级设置中填写 1 到 100 的整数质量值')
+ return {ref:branch,inputs:{JM_ALBUM_IDS:photo?'':ids,JM_PHOTO_IDS:photo?ids:'',PDF_OPTION:$('pdf').value,IMAGE_SUFFIX:$('suffix').value,IMAGE_QUALITY:$('quality').value,CLIENT_IMPL:$('client').value,ZIP_NAME:'本子.tar.gz',UPLOAD_NAME:'Click me to download'}}
+}
+$('submit').onclick=async()=>{
+ const e=epoch,msg=$('msg')
+ let sent=false
+ try{
+ const data=payload()
+ if(!key)return login()
+ $('submit').disabled=true;sent=true;msg.textContent='正在提交…'
+ const result=await api(wf+'/dispatches',data)
+ if(e!==epoch)return
+ msg.textContent='已提交。任务列表每 20 秒更新，完成后到 GitHub 的 Artifacts 区域下载。'
+ if(result.workflow_run_id){
+ const a=document.createElement('a');a.href='https://github.com/'+repo+'/actions/runs/'+result.workflow_run_id;a.target='_blank';a.rel='noreferrer';a.textContent='查看本次任务 ↗';msg.append(a)
+ }
+ refresh()
+ }catch(err){if(e===epoch)msg.textContent=err.message+(sent?'。重试前请刷新任务列表确认。':'')}finally{$('submit').disabled=false}
+}
+</script></html>
+
